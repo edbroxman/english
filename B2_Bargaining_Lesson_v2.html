@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 · Negotiations: Bargaining · IT English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --navy:        #495b7b;
+  --navy-deep:   #334260;
+  --navy-mid:    #5c718f;
+  --navy-pale:   #e8ecf3;
+  --navy-ghost:  #f2f4f8;
+  --beige:       #f9e3c9;
+  --beige-mid:   #f2d0a8;
+  --beige-pale:  #fdf6ee;
+  --beige-deep:  #e8c48a;
+  --green:       #717e6c;
+  --green-mid:   #8a9984;
+  --green-pale:  #edf0ec;
+  --green-deep:  #545f50;
+  --white:       #ffffff;
+  --ink:         #2b3142;
+  --ink-mid:     #4a5168;
+  --ink-light:   #7c849a;
+  --surface:     #f7f8fa;
+  --line:        rgba(73,91,123,0.12);
+
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+
+  --shadow-xs: 0 1px 4px rgba(43,49,66,0.07);
+  --shadow-sm: 0 3px 14px rgba(43,49,66,0.09);
+  --shadow-md: 0 8px 32px rgba(43,49,66,0.12);
+  --shadow-lg: 0 20px 60px rgba(43,49,66,0.16);
+
+  --ease: cubic-bezier(.4,0,.2,1);
+  --t: .25s;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,h5 { font-family: 'Montserrat', sans-serif; line-height: 1.25; }
+button { font-family: 'Lato', sans-serif; cursor: pointer; }
+textarea, input { font-family: 'Lato', sans-serif; }
+
+/* ═══════════════════════════════════════════
+   PROGRESS RIBBON
+═══════════════════════════════════════════ */
+#ribbon {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--navy-pale); z-index: 300;
+}
+#ribbon-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--green) 60%, var(--beige-deep) 100%);
+  width: 0; transition: width .15s var(--ease);
+}
+
+/* ═══════════════════════════════════════════
+   STICKY NAV
+═══════════════════════════════════════════ */
+.topnav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+.topnav-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 32px;
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.topnav-inner::-webkit-scrollbar { display: none; }
+.tnav-btn {
+  flex-shrink: 0;
+  padding: 14px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-light); background: none; border: none;
+  border-bottom: 3px solid transparent;
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
+  white-space: nowrap;
+}
+.tnav-btn:hover { color: var(--navy); }
+.tnav-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  background: var(--navy-deep);
+  position: relative; overflow: hidden;
+  padding: 80px 32px 72px;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-glow {
+  position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(113,126,108,.25) 0%, transparent 70%);
+  top: -150px; right: -100px; pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,227,201,.12) 0%, transparent 70%);
+  bottom: -80px; left: 5%;
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--beige); opacity: .75; margin-bottom: 18px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 24px; height: 2px;
+  background: var(--beige-mid);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 800; color: var(--white);
+  letter-spacing: -.02em; margin-bottom: 14px;
+}
+.hero h1 span { color: var(--beige); }
+.hero-desc {
+  font-size: 16px; color: rgba(255,255,255,.65);
+  max-width: 520px; line-height: 1.7; margin-bottom: 32px;
+}
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-chip {
+  padding: 7px 16px; border-radius: 40px;
+  border: 1px solid rgba(255,255,255,.15);
+  font-size: 12px; font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  color: rgba(255,255,255,.7); letter-spacing: .04em;
+  background: rgba(255,255,255,.06);
+}
+.hero-aside {
+  display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+}
+.hero-stat {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--r-md); padding: 16px 22px; text-align: center;
+  min-width: 110px;
+}
+.hero-stat-val {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px; font-weight: 800; color: var(--beige);
+}
+.hero-stat-lbl {
+  font-size: 11px; color: rgba(255,255,255,.5);
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+.page { max-width: 1100px; margin: 0 auto; padding: 64px 32px 80px; }
+
+/* ═══════════════════════════════════════════
+   SECTION WRAPPER
+═══════════════════════════════════════════ */
+.lesson-section {
+  margin-bottom: 72px;
+  scroll-margin-top: 70px;
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.lesson-section.visible { opacity: 1; transform: translateY(0); }
+
+.section-head {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 28px;
+}
+.section-badge {
+  flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: var(--r-sm);
+  background: var(--navy); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800;
+}
+.section-titles {}
+.section-super {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--navy-mid); margin-bottom: 3px;
+}
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -.01em;
+}
+.section-rule {
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy-pale) 0%, transparent 100%);
+  margin-bottom: 24px; border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   CALLOUT BOXES
+═══════════════════════════════════════════ */
+.callout {
+  display: flex; gap: 14px; padding: 16px 20px;
+  border-radius: var(--r-md); margin-bottom: 22px;
+  border-left: 4px solid;
+}
+.callout-tip { background: var(--beige-pale); border-color: var(--beige-deep); }
+.callout-info { background: var(--navy-ghost); border-color: var(--navy); }
+.callout-go { background: var(--green-pale); border-color: var(--green); }
+.callout-icon { font-size: 18px; flex-shrink: 0; padding-top: 1px; }
+.callout-body { font-size: 14px; line-height: 1.65; }
+.callout-body strong { font-weight: 700; display: block; margin-bottom: 3px; font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: .02em; }
+
+/* ═══════════════════════════════════════════
+   QUESTION CARDS — WARM-UP / PRE-READING
+═══════════════════════════════════════════ */
+.qcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.qcard {
+  background: var(--white); border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  padding: 20px 22px 20px 20px;
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.qcard:hover {
+  border-color: var(--navy-mid);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.qcard-n {
+  flex-shrink: 0; width: 32px; height: 32px;
+  border-radius: var(--r-xs);
+  background: var(--navy-pale); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800;
+  margin-top: 1px;
+}
+.qcard-text { font-size: 15px; line-height: 1.6; color: var(--ink-mid); }
+.qcard-wide { grid-column: 1 / -1; }
+
+/* ═══════════════════════════════════════════
+   DIALOGUE
+═══════════════════════════════════════════ */
+.dialogue-wrap {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+}
+.dialogue-top {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+  padding: 26px 32px;
+}
+.dialogue-top-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px; font-weight: 800; color: var(--white); margin-bottom: 6px;
+}
+.dialogue-top-sub { font-size: 13px; color: rgba(255,255,255,.6); }
+.dialogue-legend {
+  background: var(--navy-ghost);
+  padding: 12px 32px;
+  display: flex; flex-wrap: wrap; gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.leg-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+  letter-spacing: .04em;
+}
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dialogue-body { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; }
+.dline { display: flex; gap: 14px; align-items: flex-start; }
+.dline-tag {
+  flex-shrink: 0; padding: 4px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+  letter-spacing: .05em; text-transform: uppercase;
+  min-width: 96px; text-align: center; margin-top: 3px;
+}
+.tag-c { background: var(--navy-pale); color: var(--navy-deep); }
+.tag-j { background: var(--green-pale); color: var(--green-deep); }
+.tag-e { background: var(--beige); color: #7a5020; }
+.dline-text { font-size: 15px; line-height: 1.65; }
+.hl { border-radius: 3px; padding: 1px 4px; }
+.hl-if     { background: rgba(73,91,123,.12); }
+.hl-unless { background: rgba(249,227,201,.8); }
+.hl-prov   { background: rgba(113,126,108,.15); }
+.hl-aslong { background: rgba(73,91,123,.1); font-style: italic; }
+.hl-supp   { background: rgba(232,196,138,.4); }
+.hl-had    { background: rgba(113,126,108,.25); font-weight: 700; }
+
+/* ═══════════════════════════════════════════
+   POST-READING ITEMS
+═══════════════════════════════════════════ */
+.pr-list { display: grid; gap: 10px; }
+.pr-item {
+  background: var(--white); border-radius: var(--r-sm);
+  border: 1.5px solid var(--line);
+  padding: 16px 20px;
+  display: grid; grid-template-columns: 30px 1fr;
+  gap: 14px; align-items: start;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.pr-item:hover { border-color: rgba(73,91,123,.25); box-shadow: var(--shadow-xs); }
+.pr-n {
+  width: 30px; height: 30px; border-radius: var(--r-xs);
+  background: var(--navy); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800;
+  flex-shrink: 0;
+}
+.pr-q { font-size: 15px; line-height: 1.6; }
+.pr-reveal-btn {
+  margin-top: 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1.5px solid rgba(73,91,123,.2);
+  background: none; color: var(--navy-mid);
+  font-size: 11px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+  letter-spacing: .06em; text-transform: uppercase;
+  transition: all var(--t) var(--ease);
+}
+.pr-reveal-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.pr-answer {
+  display: none; margin-top: 10px; padding: 10px 14px;
+  background: var(--green-pale); border-radius: var(--r-sm);
+  font-size: 14px; line-height: 1.6; color: var(--green-deep);
+  border-left: 3px solid var(--green);
+}
+.pr-answer.open { display: block; }
+
+/* ═══════════════════════════════════════════
+   GRAMMAR REFERENCE
+═══════════════════════════════════════════ */
+.gram-ref-toggle {
+  width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px;
+  background: var(--navy-deep); color: var(--white); border: none;
+  border-radius: var(--r-md);
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  transition: background var(--t);
+}
+.gram-ref-toggle:hover { background: var(--navy); }
+.gram-ref-toggle-icon { font-size: 18px; transition: transform .3s var(--ease); }
+.gram-ref-toggle.open .gram-ref-toggle-icon { transform: rotate(180deg); }
+.gram-ref-body { display: none; padding: 0 4px; }
+.gram-ref-body.open { display: block; padding-top: 16px; }
+.gram-table-wrap { background: var(--white); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+.gram-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.gram-table thead tr { background: var(--navy); }
+.gram-table th {
+  padding: 12px 16px; text-align: left;
+  font-family: 'Montserrat', sans-serif; font-size: 10.5px;
+  font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+}
+.gram-table td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.gram-table tr:last-child td { border-bottom: none; }
+.gram-table tr:hover td { background: var(--navy-ghost); }
+.gram-table .ex { font-style: italic; color: var(--navy); }
+.gram-table .badge {
+  display: inline-block; padding: 2px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+  background: var(--beige); color: #7a5020;
+}
+.alt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 4px; }
+.alt-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r-sm); padding: 14px 16px;
+}
+.alt-card-word { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.alt-card-def { font-size: 12px; color: var(--ink-light); margin-bottom: 8px; }
+.alt-card-ex { font-size: 12.5px; font-style: italic; color: var(--ink-mid); line-height: 1.5; }
+
+/* ═══════════════════════════════════════════
+   GUIDED DISCOVERY
+═══════════════════════════════════════════ */
+.disc-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+.disc-examples {}
+.disc-rules {}
+.disc-panel-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--navy-mid); margin-bottom: 12px;
+}
+.disc-item {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r-sm); padding: 14px 18px;
+  margin-bottom: 8px; cursor: pointer;
+  transition: border-color var(--t), box-shadow var(--t), transform var(--t);
+  position: relative;
+}
+.disc-item:hover { border-color: var(--navy-mid); box-shadow: var(--shadow-sm); transform: translateX(3px); }
+.disc-item.matched { border-color: var(--green); background: var(--green-pale); }
+.disc-item-key {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 800; color: var(--navy);
+  letter-spacing: .08em; margin-bottom: 4px;
+}
+.disc-item-text { font-size: 14px; line-height: 1.5; font-style: italic; }
+.disc-item-result {
+  display: none; margin-top: 8px;
+  font-size: 12px; font-weight: 700; color: var(--green-deep);
+  font-family: 'Montserrat', sans-serif; letter-spacing: .02em;
+}
+.disc-item.matched .disc-item-result { display: block; }
+.disc-rules-box {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 20px 20px;
+  position: sticky; top: 80px;
+}
+.disc-rule-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px;
+}
+.disc-rule-row:last-child { border-bottom: none; }
+.disc-rule-num {
+  flex-shrink: 0; width: 24px; height: 24px;
+  border-radius: 6px; background: var(--navy); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800;
+  margin-top: 1px;
+}
+.disc-reveal-all {
+  margin-top: 16px; width: 100%;
+  padding: 10px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--green); background: none; color: var(--green-deep);
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  transition: all var(--t);
+}
+.disc-reveal-all:hover { background: var(--green); color: var(--white); }
+
+/* ═══════════════════════════════════════════
+   CCQ ACCORDION
+═══════════════════════════════════════════ */
+.ccq-list { display: grid; gap: 12px; }
+.ccq-card {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r-md); overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--t);
+}
+.ccq-card:hover { box-shadow: var(--shadow-sm); }
+.ccq-trigger {
+  width: 100%; display: flex; align-items: center; gap: 16px;
+  padding: 18px 22px; background: none; border: none; text-align: left;
+  transition: background var(--t);
+}
+.ccq-trigger:hover { background: var(--navy-ghost); }
+.ccq-trigger-bar {
+  width: 4px; flex-shrink: 0; border-radius: 2px; align-self: stretch;
+  min-height: 20px;
+}
+.ccq-ex-text {
+  flex: 1;
+  font-family: 'Lato', sans-serif;
+  font-size: 15px; font-style: italic; color: var(--navy); font-weight: 700;
+  line-height: 1.4;
+}
+.ccq-icon {
+  flex-shrink: 0; width: 30px; height: 30px;
+  border-radius: 8px; background: var(--navy); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1; transition: transform .3s var(--ease), background .3s;
+}
+.ccq-card.open .ccq-icon { transform: rotate(45deg); background: var(--green); }
+.ccq-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .45s var(--ease);
+  padding: 0 22px;
+}
+.ccq-card.open .ccq-body { max-height: 600px; padding: 0 22px 18px; }
+.ccq-q-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 0; border-bottom: 1px solid var(--line);
+}
+.ccq-q-row:last-child { border-bottom: none; }
+.ccq-q-num {
+  flex-shrink: 0; width: 22px; height: 22px; border-radius: 5px;
+  background: var(--navy-pale); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; margin-top: 2px;
+}
+.ccq-q-wrap { flex: 1; }
+.ccq-q-text { font-size: 14.5px; line-height: 1.55; }
+.ccq-ans-btn {
+  margin-top: 7px;
+  padding: 4px 12px; border-radius: 20px;
+  border: 1px solid rgba(73,91,123,.22); background: none;
+  font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--ink-light);
+  transition: all var(--t);
+}
+.ccq-ans-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.ccq-ans-text {
+  display: none; margin-top: 8px; padding: 8px 12px;
+  background: var(--green-pale); border-radius: var(--r-xs);
+  font-size: 13.5px; line-height: 1.55; color: var(--green-deep);
+  border-left: 3px solid var(--green);
+}
+.ccq-ans-text.show { display: block; }
+
+/* ═══════════════════════════════════════════
+   PRACTICE 1 — FILL MISSING WORD
+═══════════════════════════════════════════ */
+.p1-list { display: grid; gap: 10px; }
+.p1-item {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r-sm); padding: 16px 20px;
+  display: grid; grid-template-columns: 32px 1fr;
+  gap: 16px; align-items: start;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.p1-item:hover { border-color: rgba(73,91,123,.2); box-shadow: var(--shadow-xs); }
+.p1-n {
+  width: 32px; height: 32px; border-radius: var(--r-xs);
+  background: var(--beige); color: #7a5020;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800;
+}
+.p1-text { font-size: 15px; line-height: 1.7; }
+.gap-hint {
+  display: inline-block;
+  background: var(--navy-pale); color: var(--navy);
+  border-radius: var(--r-xs); padding: 1px 8px;
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: .06em; border-bottom: 2px solid var(--navy-mid);
+}
+.p1-key-btn {
+  margin-top: 10px;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 14px; border-radius: 20px; border: none;
+  background: var(--beige); color: #7a5020;
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  transition: all var(--t);
+}
+.p1-key-btn:hover { background: var(--beige-mid); }
+.p1-key {
+  display: none; margin-top: 9px; padding: 9px 14px;
+  background: var(--green-pale); border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 700; color: var(--green-deep);
+  border-left: 3px solid var(--green);
+}
+.p1-key.show { display: block; }
+
+/* ═══════════════════════════════════════════
+   PRACTICE 2 — BUILD SENTENCES
+═══════════════════════════════════════════ */
+.p2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.p2-card {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r-md); padding: 20px;
+  transition: box-shadow var(--t), border-color var(--t);
+  display: flex; flex-direction: column;
+}
+.p2-card:hover { box-shadow: var(--shadow-sm); border-color: rgba(73,91,123,.2); }
+.p2-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-light); margin-bottom: 10px;
+}
+.p2-ideas { font-size: 13.5px; color: var(--ink-mid); line-height: 1.65; margin-bottom: 12px; }
+.p2-ideas strong { color: var(--ink); font-weight: 700; }
+.p2-kw {
+  display: inline-block; padding: 4px 14px; border-radius: 20px;
+  background: var(--beige); color: #7a5020;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.p2-textarea {
+  width: 100%; flex: 1; min-height: 58px;
+  border: 1.5px solid var(--line); border-radius: var(--r-sm);
+  padding: 10px 13px; font-size: 14px; line-height: 1.55;
+  color: var(--ink); background: var(--surface);
+  resize: vertical; outline: none;
+  transition: border-color var(--t), background var(--t);
+}
+.p2-textarea:focus { border-color: var(--navy); background: var(--white); box-shadow: 0 0 0 3px rgba(73,91,123,.08); }
+.p2-btn {
+  margin-top: 9px; align-self: flex-start;
+  padding: 7px 18px; border-radius: var(--r-sm);
+  border: none; background: var(--navy); color: var(--white);
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase;
+  transition: all var(--t);
+}
+.p2-btn:hover { background: var(--navy-deep); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.p2-ans {
+  display: none; margin-top: 10px; padding: 10px 14px;
+  background: var(--green-pale); border-radius: var(--r-sm);
+  font-size: 13.5px; font-style: italic; color: var(--green-deep); line-height: 1.55;
+  border-left: 3px solid var(--green);
+}
+.p2-ans.show { display: block; }
+
+/* ═══════════════════════════════════════════
+   PRACTICE 3 — OPEN COMPLETIONS
+═══════════════════════════════════════════ */
+.p3-list { display: grid; gap: 10px; }
+.p3-item {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r-sm); padding: 16px 20px;
+  display: grid; grid-template-columns: 32px 1fr;
+  gap: 16px; align-items: start;
+  transition: border-color var(--t);
+}
+.p3-n {
+  width: 32px; height: 32px; border-radius: var(--r-xs);
+  background: var(--green); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800;
+}
+.p3-stem { font-size: 15px; font-style: italic; color: var(--navy); line-height: 1.55; margin-bottom: 8px; }
+.p3-area {
+  width: 100%; border: 1.5px solid var(--line); border-radius: var(--r-xs);
+  padding: 9px 12px; font-size: 14px; color: var(--ink); background: var(--surface);
+  resize: none; min-height: 50px; outline: none;
+  transition: border-color var(--t), background var(--t);
+}
+.p3-area:focus { border-color: var(--navy); background: var(--white); }
+
+/* ═══════════════════════════════════════════
+   SPEAKING TASK 1
+═══════════════════════════════════════════ */
+.speak-header {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+  border-radius: var(--r-lg); padding: 28px 32px; color: var(--white); margin-bottom: 22px;
+}
+.speak-header h4 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+.speak-header p { font-size: 14px; opacity: .75; line-height: 1.65; }
+.speak-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.speak-tag {
+  padding: 5px 14px; border-radius: 20px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+  color: rgba(255,255,255,.8); letter-spacing: .04em;
+}
+.sit-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.sit-card {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r-md); padding: 22px 16px;
+  text-align: center; cursor: pointer;
+  transition: all var(--t) var(--ease);
+  position: relative; overflow: hidden;
+}
+.sit-card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--navy); transform: scaleX(0);
+  transform-origin: left; transition: transform .3s var(--ease);
+}
+.sit-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--navy-mid); }
+.sit-card:hover::after { transform: scaleX(1); }
+.sit-card.picked { border-color: var(--navy); background: var(--navy-ghost); }
+.sit-card.picked::after { transform: scaleX(1); }
+.sit-emoji { font-size: 30px; margin-bottom: 10px; }
+.sit-label { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); }
+#sit-picked-box { display: none; margin-top: 20px; }
+.sit-picked-inner {
+  background: var(--navy-ghost); border: 1.5px solid var(--navy-pale);
+  border-radius: var(--r-md); padding: 22px 26px;
+}
+.sit-picked-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--navy-mid); margin-bottom: 8px;
+}
+.sit-picked-text { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.sit-picked-hint { font-size: 14px; color: var(--ink-light); }
+
+/* ═══════════════════════════════════════════
+   ROLEPLAY — FINAL SPEAKING
+═══════════════════════════════════════════ */
+.rp-hero {
+  background: var(--navy-deep); border-radius: var(--r-xl);
+  padding: 44px 40px; text-align: center; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.rp-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(113,126,108,.2) 0%, transparent 60%);
+}
+.rp-hero-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.5); margin-bottom: 12px;
+}
+.rp-hero-title {
+  font-size: clamp(28px,4vw,40px); font-weight: 800;
+  color: var(--white); margin-bottom: 10px; position: relative;
+}
+.rp-hero-sub { font-size: 15px; color: rgba(255,255,255,.6); position: relative; }
+.rp-structures {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 22px 26px;
+  margin-bottom: 28px;
+}
+.rp-struct-lbl {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--navy-mid); margin-bottom: 14px;
+}
+.rp-struct-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.rp-tag {
+  padding: 7px 16px; border-radius: 20px;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; border: 1.5px solid;
+}
+.rp-tag-cond { background: var(--navy-ghost); border-color: var(--navy-pale); color: var(--navy); }
+.rp-tag-alt  { background: var(--beige-pale); border-color: var(--beige-mid); color: #7a5020; }
+.rp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.rp-card {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer; transition: all var(--t) var(--ease);
+}
+.rp-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: rgba(73,91,123,.25); }
+.rp-card.open { border-color: var(--navy); }
+.rp-card-top {
+  padding: 26px 22px 22px; text-align: center;
+}
+.rp-emoji { font-size: 38px; margin-bottom: 12px; display: block; }
+.rp-card-name { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.rp-card-type { font-size: 11px; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-light); }
+.rp-card-details {
+  max-height: 0; overflow: hidden;
+  transition: max-height .5s var(--ease);
+  border-top: 1px solid var(--line);
+}
+.rp-card.open .rp-card-details { max-height: 700px; }
+.rp-card-details-inner { padding: 20px 22px; }
+.rp-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.rp-role { border-radius: var(--r-sm); padding: 14px 16px; }
+.rp-role-a { background: var(--navy-ghost); border: 1px solid var(--navy-pale); }
+.rp-role-b { background: var(--beige-pale); border: 1px solid rgba(249,227,201,.8); }
+.rp-role-lbl { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-mid); margin-bottom: 5px; }
+.rp-role-name { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.rp-role-desc { font-size: 12px; color: var(--ink-light); line-height: 1.5; }
+.rp-goal {
+  background: var(--green-pale); border-radius: var(--r-sm); padding: 12px 14px;
+  font-size: 13px; color: var(--green-deep); line-height: 1.55;
+}
+.rp-goal strong { font-weight: 700; }
+/* card accent tops */
+.rp-c0 .rp-card-top { background: linear-gradient(135deg,#edf2fb,#dde6f5); }
+.rp-c1 .rp-card-top { background: linear-gradient(135deg,#fff6ec,#fde5c4); }
+.rp-c2 .rp-card-top { background: linear-gradient(135deg,#eef3ee,#ddeadd); }
+.rp-c3 .rp-card-top { background: linear-gradient(135deg,#f7f0fd,#eddff8); }
+.rp-c4 .rp-card-top { background: linear-gradient(135deg,#ebf4fc,#d4eaf8); }
+.rp-c5 .rp-card-top { background: linear-gradient(135deg,#fffaed,#f9efc8); }
+
+/* ═══════════════════════════════════════════
+   WRAP-UP CTA
+═══════════════════════════════════════════ */
+.wrapup {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r-xl); padding: 48px 40px; text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.wrapup-icon { font-size: 48px; margin-bottom: 16px; }
+.wrapup h3 { font-size: 26px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+.wrapup p { font-size: 15px; color: var(--ink-light); max-width: 480px; margin: 0 auto 28px; line-height: 1.7; }
+.wrapup-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.wup-btn-p {
+  padding: 12px 26px; border-radius: var(--r-sm);
+  background: var(--navy); color: var(--white); border: none;
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  transition: all var(--t);
+}
+.wup-btn-p:hover { background: var(--navy-deep); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.wup-btn-s {
+  padding: 12px 26px; border-radius: var(--r-sm);
+  background: none; color: var(--navy); border: 1.5px solid var(--navy-mid);
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  transition: all var(--t);
+}
+.wup-btn-s:hover { background: var(--navy); color: var(--white); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.footer {
+  background: var(--navy-deep); color: rgba(255,255,255,.45);
+  text-align: center; padding: 28px 32px; font-size: 13px;
+}
+.footer strong { color: var(--beige); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-aside { flex-direction: row; align-items: flex-start; }
+  .page { padding: 40px 20px 60px; }
+  .qcard-grid { grid-template-columns: 1fr; }
+  .disc-grid { grid-template-columns: 1fr; }
+  .p2-grid { grid-template-columns: 1fr; }
+  .sit-grid { grid-template-columns: repeat(2,1fr); }
+  .rp-grid { grid-template-columns: 1fr 1fr; }
+  .alt-grid { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 60px 20px 56px; }
+}
+@media (max-width: 480px) {
+  .rp-grid { grid-template-columns: 1fr; }
+  .sit-grid { grid-template-columns: 1fr 1fr; }
+  .topnav-inner { padding: 0 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS RIBBON -->
+<div id="ribbon"><div id="ribbon-fill"></div></div>
+
+<!-- TOP NAV -->
+<nav class="topnav" id="topnav">
+  <div class="topnav-inner">
+    <button class="tnav-btn active" onclick="goTo('warmup')">Warm-Up</button>
+    <button class="tnav-btn" onclick="goTo('prereading')">Pre-Reading</button>
+    <button class="tnav-btn" onclick="goTo('reading')">Reading</button>
+    <button class="tnav-btn" onclick="goTo('postreading')">Post-Reading</button>
+    <button class="tnav-btn" onclick="goTo('discovery')">Discovery</button>
+    <button class="tnav-btn" onclick="goTo('ccq')">CCQs</button>
+    <button class="tnav-btn" onclick="goTo('p1')">Practice 1</button>
+    <button class="tnav-btn" onclick="goTo('p2')">Practice 2</button>
+    <button class="tnav-btn" onclick="goTo('p3')">Practice 3</button>
+    <button class="tnav-btn" onclick="goTo('speaking1')">Speaking</button>
+    <button class="tnav-btn" onclick="goTo('roleplay')">🎭 Roleplay</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">B2 · IT English · Lesson Module</div>
+      <h1>Negotiations:<br><span>Bargaining</span></h1>
+      <p class="hero-desc">Master conditional structures and powerful alternatives to <em>if</em> — tools every IT professional needs to negotiate deadlines, salaries, and product decisions.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">All Conditionals</span>
+        <span class="hero-chip">Alternatives to IF</span>
+        <span class="hero-chip">B2 Level</span>
+        <span class="hero-chip">IT Professionals</span>
+        <span class="hero-chip">90–120 min</span>
+      </div>
+    </div>
+    <div class="hero-aside">
+      <div class="hero-stat"><div class="hero-stat-val">11</div><div class="hero-stat-lbl">Sections</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">6</div><div class="hero-stat-lbl">Scenarios</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">B2</div><div class="hero-stat-lbl">Level</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- ══════════════════════════════════
+  GRAMMAR QUICK REFERENCE (collapsible)
+══════════════════════════════════ -->
+<div style="margin-bottom: 52px;">
+  <button class="gram-ref-toggle" id="gramToggle" onclick="toggleGram()">
+    <span>📖 Grammar Quick Reference — Conditionals &amp; Alternatives to IF</span>
+    <span class="gram-ref-toggle-icon">▾</span>
+  </button>
+  <div class="gram-ref-body" id="gramBody">
+    <div class="gram-table-wrap">
+      <table class="gram-table">
+        <thead>
+          <tr>
+            <th>Type</th><th>Structure</th><th>Use in Negotiations</th><th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge">Zero</span></td>
+            <td><em>If + present → present</em></td>
+            <td>Policies, general truths, procedures</td>
+            <td class="ex">"If the server crashes, we restart it."</td>
+          </tr>
+          <tr>
+            <td><span class="badge">First</span></td>
+            <td><em>If + present → will / can</em></td>
+            <td>Real, likely future outcomes</td>
+            <td class="ex">"If we add that now, we'll need 3 extra weeks."</td>
+          </tr>
+          <tr>
+            <td><span class="badge">Second</span></td>
+            <td><em>If + past → would / could</em></td>
+            <td>Hypothetical advice, soft pressure</td>
+            <td class="ex">"If I were you, I'd increase the budget."</td>
+          </tr>
+          <tr>
+            <td><span class="badge">Third</span></td>
+            <td><em>If + past perfect → would have</em></td>
+            <td>Reflecting on missed opportunities</td>
+            <td class="ex">"If we'd planned earlier, we'd have avoided this."</td>
+          </tr>
+          <tr>
+            <td><span class="badge">Inverted 3rd</span></td>
+            <td><em>Had + subject + past participle…</em></td>
+            <td>Formal; signals regret or criticism</td>
+            <td class="ex">"Had we discussed this last month, it would have been easier."</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-mid);margin-bottom:12px;">Alternatives to IF</div>
+    <div class="alt-grid">
+      <div class="alt-card"><div class="alt-card-word">unless</div><div class="alt-card-def">= if not · negative condition</div><div class="alt-card-ex">"Unless we reduce scope, it won't work."</div></div>
+      <div class="alt-card"><div class="alt-card-word">provided / provided that</div><div class="alt-card-def">Formal requirement condition</div><div class="alt-card-ex">"Provided the team agrees, we can start."</div></div>
+      <div class="alt-card"><div class="alt-card-word">as long as</div><div class="alt-card-def">Strong conditional limit</div><div class="alt-card-ex">"As long as payment arrives, we'll continue."</div></div>
+      <div class="alt-card"><div class="alt-card-word">supposing / suppose</div><div class="alt-card-def">Imagining a future scenario</div><div class="alt-card-ex">"Supposing the client says no — what then?"</div></div>
+      <div class="alt-card"><div class="alt-card-word">otherwise</div><div class="alt-card-def">If the condition isn't met</div><div class="alt-card-ex">"Otherwise, we risk delaying the release."</div></div>
+      <div class="alt-card"><div class="alt-card-word">providing</div><div class="alt-card-def">= provided that (slightly informal)</div><div class="alt-card-ex">"Providing the API is stable, we can ship."</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  SECTION 1 — WARM-UP
+══════════════════════════════════ -->
+<section class="lesson-section" id="warmup">
+  <div class="section-head">
+    <div class="section-badge">1</div>
+    <div class="section-titles">
+      <div class="section-super">Section One</div>
+      <div class="section-title">Warm-Up — Discussion</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body"><strong>How to use this section</strong>Discuss with your partner or reflect individually. No wrong answers — just activate your thinking about real negotiation experiences.</div>
+  </div>
+  <div class="qcard-grid">
+    <div class="qcard"><div class="qcard-n">1</div><div class="qcard-text">Have you ever had to negotiate a deadline, salary, or workload?</div></div>
+    <div class="qcard"><div class="qcard-n">2</div><div class="qcard-text">Who negotiates better: developers, managers, or clients?</div></div>
+    <div class="qcard"><div class="qcard-n">3</div><div class="qcard-text">What's harder — saying <em>"no"</em> at work, or bargaining in real life?</div></div>
+    <div class="qcard"><div class="qcard-n">4</div><div class="qcard-text">If your boss asked you to work this weekend, what would you say?</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 2 — PRE-READING
+══════════════════════════════════ -->
+<section class="lesson-section" id="prereading">
+  <div class="section-head">
+    <div class="section-badge">2</div>
+    <div class="section-titles">
+      <div class="section-super">Section Two</div>
+      <div class="section-title">Pre-Reading Discussion</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-info">
+    <div class="callout-icon">🔍</div>
+    <div class="callout-body"><strong>Before you read</strong>Think about these questions to activate vocabulary and background knowledge before looking at the dialogue.</div>
+  </div>
+  <div class="qcard-grid">
+    <div class="qcard"><div class="qcard-n">1</div><div class="qcard-text">What do people usually negotiate in IT companies?</div></div>
+    <div class="qcard"><div class="qcard-n">2</div><div class="qcard-text">Which is more difficult: asking for more money or saying <em>"no"</em> to unrealistic deadlines?</div></div>
+    <div class="qcard qcard-wide"><div class="qcard-n">3</div><div class="qcard-text">What phrases do people often use instead of directly saying <em>"if"</em>? Can you think of any examples in English?</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 3 — READING
+══════════════════════════════════ -->
+<section class="lesson-section" id="reading">
+  <div class="section-head">
+    <div class="section-badge">3</div>
+    <div class="section-titles">
+      <div class="section-super">Section Three</div>
+      <div class="section-title">Reading Task — The Dialogue</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-tip">
+    <div class="callout-icon">🎨</div>
+    <div class="callout-body"><strong>Colour-coded language</strong>
+      <span class="hl hl-if">if clauses</span> &nbsp;·&nbsp;
+      <span class="hl hl-unless">unless</span> &nbsp;·&nbsp;
+      <span class="hl hl-prov">provided / provided that</span> &nbsp;·&nbsp;
+      <span class="hl hl-aslong">as long as</span> &nbsp;·&nbsp;
+      <span class="hl hl-supp">supposing</span> &nbsp;·&nbsp;
+      <span class="hl hl-had">Had… (inverted)</span>
+    </div>
+  </div>
+  <div class="dialogue-wrap">
+    <div class="dialogue-top">
+      <div class="dialogue-top-title">"The Feature That Was Definitely 'Quick'"</div>
+      <div class="dialogue-top-sub">Emma — Product Manager at a SaaS startup &nbsp;·&nbsp; Jake — Lead Developer &nbsp;·&nbsp; Mr. Collins — Client</div>
+    </div>
+    <div class="dialogue-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#495b7b"></div> Mr. Collins</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#717e6c"></div> Jake</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#e8c48a"></div> Emma</div>
+    </div>
+    <div class="dialogue-body">
+      <div class="dline"><div class="dline-tag tag-c">Mr. Collins</div><div class="dline-text">We'd like to include real-time AI reporting before next Friday.</div></div>
+      <div class="dline"><div class="dline-tag tag-j">Jake</div><div class="dline-text"><span class="hl hl-if">If we add that now</span>, we'll need at least three extra weeks.</div></div>
+      <div class="dline"><div class="dline-tag tag-c">Mr. Collins</div><div class="dline-text">Three weeks? That seems excessive.</div></div>
+      <div class="dline"><div class="dline-tag tag-e">Emma</div><div class="dline-text"><span class="hl hl-unless">Unless we reduce the scope somewhere else</span>, the timeline won't work.</div></div>
+      <div class="dline"><div class="dline-tag tag-c">Mr. Collins</div><div class="dline-text">What if we only include basic reporting?</div></div>
+      <div class="dline"><div class="dline-tag tag-j">Jake</div><div class="dline-text"><span class="hl hl-prov">Provided that we skip the dashboard redesign</span>, that could be possible.</div></div>
+      <div class="dline"><div class="dline-tag tag-e">Emma</div><div class="dline-text"><span class="hl hl-aslong">As long as the client approves the simplified version today</span>, we can move forward.</div></div>
+      <div class="dline"><div class="dline-tag tag-c">Mr. Collins</div><div class="dline-text"><span class="hl hl-supp">Supposing we agree today</span>, can you guarantee delivery?</div></div>
+      <div class="dline"><div class="dline-tag tag-j">Jake</div><div class="dline-text"><span class="hl hl-if">If everything goes smoothly</span>, yes. But <span class="hl hl-if">if the API fails again</span>, we'll need more time.</div></div>
+      <div class="dline"><div class="dline-tag tag-e">Emma</div><div class="dline-text"><span class="hl hl-had">Had we discussed this last month</span>, it would have been much easier.</div></div>
+      <div class="dline"><div class="dline-tag tag-c">Mr. Collins</div><div class="dline-text">Fair point. <span class="hl hl-if">If I approve the budget increase</span>, can we speed things up?</div></div>
+      <div class="dline"><div class="dline-tag tag-j">Jake</div><div class="dline-text">We might, <span class="hl hl-prov">provided we can hire one more backend engineer</span>.</div></div>
+      <div class="dline"><div class="dline-tag tag-e">Emma</div><div class="dline-text">Otherwise, we risk delaying the whole release.</div></div>
+      <div class="dline"><div class="dline-tag tag-c">Mr. Collins</div><div class="dline-text">Alright. Let's negotiate.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 4 — POST-READING
+══════════════════════════════════ -->
+<section class="lesson-section" id="postreading">
+  <div class="section-head">
+    <div class="section-badge">4</div>
+    <div class="section-titles">
+      <div class="section-super">Section Four</div>
+      <div class="section-title">Post-Reading — Language Questions</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-go">
+    <div class="callout-icon">✅</div>
+    <div class="callout-body"><strong>Instructions</strong>Answer each question, then click <em>Show Answer</em> to check.</div>
+  </div>
+  <div class="pr-list">
+    <div class="pr-item">
+      <div class="pr-n">1</div>
+      <div>
+        <div class="pr-q">Find <strong>4 examples of conditionals</strong> in the dialogue.</div>
+        <button class="pr-reveal-btn" onclick="revealPR(this)">→ Show Answer</button>
+        <div class="pr-answer"><em>"If we add that now, we'll need three extra weeks"</em> (1st) · <em>"If everything goes smoothly, yes"</em> (1st) · <em>"Had we discussed this last month, it would have been much easier"</em> (3rd inverted) · <em>"If I approve the budget increase, can we speed things up?"</em> (1st)</div>
+      </div>
+    </div>
+    <div class="pr-item">
+      <div class="pr-n">2</div>
+      <div>
+        <div class="pr-q">Which phrases are used <strong>instead of "if"</strong>?</div>
+        <button class="pr-reveal-btn" onclick="revealPR(this)">→ Show Answer</button>
+        <div class="pr-answer"><strong>unless, provided that, as long as, supposing</strong> — all appear in the dialogue as natural alternatives to plain "if."</div>
+      </div>
+    </div>
+    <div class="pr-item">
+      <div class="pr-n">3</div>
+      <div>
+        <div class="pr-q">What is the difference between <strong>"unless"</strong> and <strong>"if not"</strong>?</div>
+        <button class="pr-reveal-btn" onclick="revealPR(this)">→ Show Answer</button>
+        <div class="pr-answer"><em>Unless</em> = <em>if not</em> in most cases, but it is slightly more emphatic and common in spoken professional English. <em>"Unless we reduce scope"</em> = <em>"If we don't reduce scope."</em> Note: <em>unless</em> introduces the one condition that changes everything.</div>
+      </div>
+    </div>
+    <div class="pr-item">
+      <div class="pr-n">4</div>
+      <div>
+        <div class="pr-q">Which sentence talks about a <strong>past unreal situation</strong>?</div>
+        <button class="pr-reveal-btn" onclick="revealPR(this)">→ Show Answer</button>
+        <div class="pr-answer"><em>"Had we discussed this last month, it would have been much easier."</em> — inverted third conditional: an unreal past situation (they didn't discuss it, so it became harder).</div>
+      </div>
+    </div>
+    <div class="pr-item">
+      <div class="pr-n">5</div>
+      <div>
+        <div class="pr-q">Which phrases sound <strong>more formal</strong> and useful for negotiations?</div>
+        <button class="pr-reveal-btn" onclick="revealPR(this)">→ Show Answer</button>
+        <div class="pr-answer"><em>Provided that / as long as</em> are the most formal and precise — ideal for client emails, contracts, and business meetings. <em>Supposing</em> is semi-formal. The inverted form <em>"Had we…"</em> is notably formal and impresses clients.</div>
+      </div>
+    </div>
+    <div class="pr-item">
+      <div class="pr-n">6</div>
+      <div>
+        <div class="pr-q">Why does Emma say <strong>"Had we discussed…"</strong> instead of <strong>"If we had discussed…"</strong>?</div>
+        <button class="pr-reveal-btn" onclick="revealPR(this)">→ Show Answer</button>
+        <div class="pr-answer">This is <strong>subject-auxiliary inversion</strong> — a formal structure. When we omit <em>if</em>, the subject and auxiliary swap: <em>If we had → Had we</em>. It sounds more sophisticated and is common in professional writing, formal speeches, and high-stakes business conversations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 5 — GUIDED DISCOVERY
+══════════════════════════════════ -->
+<section class="lesson-section" id="discovery">
+  <div class="section-head">
+    <div class="section-badge">5</div>
+    <div class="section-titles">
+      <div class="section-super">Section Five</div>
+      <div class="section-title">Guided Discovery — Match Examples to Rules</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-info">
+    <div class="callout-icon">🧩</div>
+    <div class="callout-body"><strong>How to use</strong>Click each example (A–H) to reveal its matching rule. Try to work it out before clicking!</div>
+  </div>
+  <div class="disc-grid">
+    <div class="disc-examples">
+      <div class="disc-panel-label">Examples — click to reveal rule</div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 1 — Real future possibility')">
+        <div class="disc-item-key">A</div>
+        <div class="disc-item-text">If we add that now, we'll need three extra weeks.</div>
+        <div class="disc-item-result">✓ Rule 1 — Real future possibility</div>
+      </div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 2 — General real condition / likely result')">
+        <div class="disc-item-key">B</div>
+        <div class="disc-item-text">If everything goes smoothly, we can deliver by Friday.</div>
+        <div class="disc-item-result">✓ Rule 2 — General real condition / likely result</div>
+      </div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 3 — Hypothetical present advice')">
+        <div class="disc-item-key">C</div>
+        <div class="disc-item-text">If I were you, I'd increase the budget.</div>
+        <div class="disc-item-result">✓ Rule 3 — Hypothetical present advice</div>
+      </div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 4 — Unreal past regret (inverted 3rd)')">
+        <div class="disc-item-key">D</div>
+        <div class="disc-item-text">Had we planned earlier, we would have avoided this problem.</div>
+        <div class="disc-item-result">✓ Rule 4 — Unreal past regret (inverted 3rd)</div>
+      </div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 5 — Negative condition (= if not)')">
+        <div class="disc-item-key">E</div>
+        <div class="disc-item-text">Unless we reduce the scope, it won't work.</div>
+        <div class="disc-item-result">✓ Rule 5 — Negative condition (= if not)</div>
+      </div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 6 — Formal condition with requirement')">
+        <div class="disc-item-key">F</div>
+        <div class="disc-item-text">Provided that the team agrees, we can start tomorrow.</div>
+        <div class="disc-item-result">✓ Rule 6 — Formal condition with requirement</div>
+      </div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 7 — Strong condition with limitation')">
+        <div class="disc-item-key">G</div>
+        <div class="disc-item-text">As long as payment arrives today, we'll continue.</div>
+        <div class="disc-item-result">✓ Rule 7 — Strong condition with limitation</div>
+      </div>
+      <div class="disc-item" onclick="matchDisc(this,'Rule 8 — Imagining a possible future situation')">
+        <div class="disc-item-key">H</div>
+        <div class="disc-item-text">Supposing the client says no, what's Plan B?</div>
+        <div class="disc-item-result">✓ Rule 8 — Imagining a possible future situation</div>
+      </div>
+      <button class="disc-reveal-all" onclick="revealAllDisc()">Reveal All Answers</button>
+    </div>
+    <div class="disc-rules">
+      <div class="disc-panel-label">Rules</div>
+      <div class="disc-rules-box">
+        <div class="disc-rule-row"><div class="disc-rule-num">1</div><span>Real future possibility</span></div>
+        <div class="disc-rule-row"><div class="disc-rule-num">2</div><span>General real condition / likely result</span></div>
+        <div class="disc-rule-row"><div class="disc-rule-num">3</div><span>Hypothetical present advice</span></div>
+        <div class="disc-rule-row"><div class="disc-rule-num">4</div><span>Unreal past regret</span></div>
+        <div class="disc-rule-row"><div class="disc-rule-num">5</div><span>Negative condition</span></div>
+        <div class="disc-rule-row"><div class="disc-rule-num">6</div><span>Formal condition with requirement</span></div>
+        <div class="disc-rule-row"><div class="disc-rule-num">7</div><span>Strong condition with limitation</span></div>
+        <div class="disc-rule-row"><div class="disc-rule-num">8</div><span>Imagining a possible future situation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 6 — CCQs
+══════════════════════════════════ -->
+<section class="lesson-section" id="ccq">
+  <div class="section-head">
+    <div class="section-badge">6</div>
+    <div class="section-titles">
+      <div class="section-super">Section Six</div>
+      <div class="section-title">Concept Checking Questions</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-info">
+    <div class="callout-icon">🎯</div>
+    <div class="callout-body"><strong>For teachers</strong>Click a card to expand its CCQs. Click each question's button to reveal the model answer individually.</div>
+  </div>
+  <div class="ccq-list">
+
+    <div class="ccq-card" id="ccq1">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq1')">
+        <div class="ccq-trigger-bar" style="background:var(--green)"></div>
+        <div class="ccq-ex-text">"Had we planned earlier, we would have avoided the delay."</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is the speaker talking about the past or the future?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text">The <strong>past</strong>. They're reflecting on what did or didn't happen.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Did the team actually plan earlier?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>No.</strong> This is an unreal/imagined past — they didn't plan, so now they have a delay.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Can they change this situation now?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>No.</strong> Third conditional always describes an unchangeable past situation.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccq-card" id="ccq2">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq2')">
+        <div class="ccq-trigger-bar" style="background:var(--beige-deep)"></div>
+        <div class="ccq-ex-text">"Unless we reduce the scope, the deadline won't work."</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is this a positive or negative condition?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Negative.</strong> <em>Unless</em> = <em>if not</em> → "If we do NOT reduce scope, it won't work."</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Does <em>unless</em> mean the same as <em>if not</em>?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes, mostly.</strong> They are interchangeable in most contexts: <em>"Unless we reduce scope"</em> = <em>"If we don't reduce scope."</em></div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is the speaker describing a real possibility?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes.</strong> First conditional — a real and likely consequence in the near future.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccq-card" id="ccq3">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq3')">
+        <div class="ccq-trigger-bar" style="background:var(--navy)"></div>
+        <div class="ccq-ex-text">"If I were you, I'd ask for a bigger budget."</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is the speaker giving advice or describing a real plan?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Giving advice.</strong> <em>"If I were you…"</em> is the classic second conditional for indirect professional advice.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is this situation actually happening now?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>No.</strong> The speaker is not literally the other person — it's hypothetical.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is the speaker 100% sure this will happen?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>No.</strong> <em>Would</em> signals conditionality — it's a recommendation, not a certainty.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccq-card" id="ccq4">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq4')">
+        <div class="ccq-trigger-bar" style="background:var(--green-mid)"></div>
+        <div class="ccq-ex-text">"Provided that the client approves today, we can start tomorrow."</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is there a condition here?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes.</strong> The condition is client approval today. Without it, starting tomorrow isn't possible.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Does <em>provided that</em> sound formal or informal?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Formal.</strong> It's used in business contexts, contracts, and professional negotiations — more sophisticated than plain "if."</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is this useful in negotiations?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Very useful!</strong> It clearly signals a non-negotiable requirement — perfect for setting terms.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccq-card" id="ccq5">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq5')">
+        <div class="ccq-trigger-bar" style="background:var(--beige-deep)"></div>
+        <div class="ccq-ex-text">"If the server crashes, we restart it."</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is this a usual result or a one-time situation?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>A usual result.</strong> Zero conditional describes habits, procedures, and general truths that always happen.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is this real or imaginary?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Real.</strong> Zero conditional always describes factual, real situations.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Does this describe a common process?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes.</strong> Standard procedure — the kind of statement you'd put in documentation or explain to a new team member.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccq-card" id="ccq6">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq6')">
+        <div class="ccq-trigger-bar" style="background:var(--navy-mid)"></div>
+        <div class="ccq-ex-text">"Supposing the client says no, what's our backup plan?"</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is the speaker imagining a possible future?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes.</strong> <em>Supposing</em> is used to hypothesise about a possible but uncertain future scenario.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is this useful for discussing risks?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Absolutely.</strong> Excellent in risk management, planning sessions, and negotiation strategy discussions.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is the result certain?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>No.</strong> The speaker is exploring what <em>might</em> happen — speculative, not confirmed.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccq-card" id="ccq7">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq7')">
+        <div class="ccq-trigger-bar" style="background:var(--green)"></div>
+        <div class="ccq-ex-text">"As long as payment arrives today, we'll continue development."</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is there a strong condition here?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes.</strong> <em>As long as</em> signals a non-negotiable requirement — the condition must be met for the result to occur.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Does this show a limitation or a requirement?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>A requirement</strong> — the exact condition for work to continue. Useful for setting boundaries.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Can the project continue without this?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>No.</strong> If payment doesn't arrive, development stops — mandatory condition.</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccq-card" id="ccq8">
+      <button class="ccq-trigger" onclick="toggleCCQ('ccq8')">
+        <div class="ccq-trigger-bar" style="background:var(--navy)"></div>
+        <div class="ccq-ex-text">"If we add that feature now, we'll need two more weeks."</div>
+        <div class="ccq-icon">+</div>
+      </button>
+      <div class="ccq-body">
+        <div class="ccq-q-row"><div class="ccq-q-num">1</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is this situation real or hypothetical?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Real and possible.</strong> First conditional describes situations that could genuinely happen.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">2</div><div class="ccq-q-wrap"><div class="ccq-q-text">Is the result possible in the future?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes.</strong> First conditional always refers to possible/likely future outcomes.</div></div></div>
+        <div class="ccq-q-row"><div class="ccq-q-num">3</div><div class="ccq-q-wrap"><div class="ccq-q-text">Can both sides influence the result?</div><button class="ccq-ans-btn" onclick="toggleAns(this)">Show Answer</button><div class="ccq-ans-text"><strong>Yes!</strong> This is exactly why first conditional is so useful in negotiations — the outcome is still open and negotiable.</div></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 7 — PRACTICE 1
+══════════════════════════════════ -->
+<section class="lesson-section" id="p1">
+  <div class="section-head">
+    <div class="section-badge">7</div>
+    <div class="section-titles">
+      <div class="section-super">Section Seven</div>
+      <div class="section-title">Practice Task 1 — Complete the Missing Word</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-tip">
+    <div class="callout-icon">🔡</div>
+    <div class="callout-body"><strong>Instructions</strong>Fill in the missing letters. The dashes show the pattern. Click <em>Show Key</em> when ready to check.</div>
+  </div>
+  <div class="p1-list">
+
+    <div class="p1-item"><div class="p1-n">1</div><div><div class="p1-text"><span class="gap-hint">P r _ _ _ _ _ d</span> the client signs today, we can start development tomorrow.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>Provided</strong> — formal condition; = "as long as the client signs today"</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">2</div><div><div class="p1-text">I'd accept the offer <span class="gap-hint">i _</span> they included remote work.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>if</strong> — second conditional (hypothetical wish)</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">3</div><div><div class="p1-text"><span class="gap-hint">H _ d</span> we hired QA earlier, we wouldn't be fixing this now.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>Had</strong> — inverted third conditional (unreal past regret)</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">4</div><div><div class="p1-text">You won't get pizza tonight <span class="gap-hint">u _ _ _ _ _</span> you answer my message.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>unless</strong> — negative condition (critical life skill)</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">5</div><div><div class="p1-text"><span class="gap-hint">S _ _ _ _ _ _ _ g</span> your laptop dies during the presentation?</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>Supposing</strong> — imagining a possible (and terrifying) future scenario</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">6</div><div><div class="p1-text">We can release Friday <span class="gap-hint">a _ &nbsp; l _ _ g &nbsp; a _</span> nothing breaks.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>as long as</strong> — strong condition with a clear limitation</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">7</div><div><div class="p1-text">I'd be much calmer <span class="gap-hint">i _</span> I didn't have 47 unread Slack messages.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>if</strong> — second conditional (hypothetical wish about present situation)</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">8</div><div><div class="p1-text"><span class="gap-hint">I _</span> we cancel the meeting, nobody will complain.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>If</strong> — first conditional (real future possibility; also a universal truth)</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">9</div><div><div class="p1-text">The dog won't stop barking <span class="gap-hint">u _ _ _ _ _</span> someone negotiates with him.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>unless</strong> — advanced negotiation skills required</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">10</div><div><div class="p1-text"><span class="gap-hint">I _</span> the CEO joins the call, please pretend everything is fine.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>If</strong> — first conditional (survival instinct)</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">11</div><div><div class="p1-text">I'll approve your vacation <span class="gap-hint">a _ &nbsp; l _ _ g &nbsp; a _</span> you bring me airport chocolate.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>as long as</strong> — this is a legally binding workplace agreement</div></div></div>
+
+    <div class="p1-item"><div class="p1-n">12</div><div><div class="p1-text"><span class="gap-hint">P _ _ _ _ _ _ _</span> that we skip the redesign, we can finish this sprint.</div><button class="p1-key-btn" onclick="revealKey(this)">Show Key</button><div class="p1-key">✅ <strong>Provided</strong> — formal negotiation condition</div></div></div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 8 — PRACTICE 2
+══════════════════════════════════ -->
+<section class="lesson-section" id="p2">
+  <div class="section-head">
+    <div class="section-badge">8</div>
+    <div class="section-titles">
+      <div class="section-super">Section Eight</div>
+      <div class="section-title">Practice Task 2 — Build the Conditional Sentence</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-info">
+    <div class="callout-icon">🔨</div>
+    <div class="callout-body"><strong>Instructions</strong>Combine the two ideas into ONE natural conditional sentence using the keyword shown. Type your answer then click <em>Check Answer</em>.</div>
+  </div>
+  <div class="p2-grid">
+
+    <div class="p2-card"><div class="p2-num">Exercise 1</div><div class="p2-ideas"><strong>Idea 1:</strong> You increase the budget.<br><strong>Idea 2:</strong> We can hire faster.</div><div class="p2-kw">provided that</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"Provided that you increase the budget, we can hire faster."</em></div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 2</div><div class="p2-ideas"><strong>Idea 1:</strong> We don't fix this bug.<br><strong>Idea 2:</strong> Users will complain.</div><div class="p2-kw">unless</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"Unless we fix this bug, users will complain."</em></div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 3</div><div class="p2-ideas"><strong>Idea 1:</strong> I am you.<br><strong>Idea 2:</strong> I don't promise that deadline.</div><div class="p2-kw">if</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"If I were you, I wouldn't promise that deadline."</em> — Note: 2nd conditional → <em>were</em>, not <em>was</em>.</div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 4</div><div class="p2-ideas"><strong>Idea 1:</strong> They asked earlier.<br><strong>Idea 2:</strong> We could have helped.</div><div class="p2-kw">had</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"Had they asked earlier, we could have helped."</em> — Inverted 3rd conditional (formal).</div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 5</div><div class="p2-ideas"><strong>Idea 1:</strong> The designer agrees.<br><strong>Idea 2:</strong> We'll launch Monday.</div><div class="p2-kw">as long as</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"As long as the designer agrees, we'll launch Monday."</em></div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 6</div><div class="p2-ideas"><strong>Idea 1:</strong> My landlord increases rent again.<br><strong>Idea 2:</strong> I'll start living in Jira.</div><div class="p2-kw">if</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"If my landlord increases the rent again, I'll start living in Jira."</em> — 1st conditional (and a legitimate life plan).</div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 7</div><div class="p2-ideas"><strong>Idea 1:</strong> My cat approves.<br><strong>Idea 2:</strong> I can work from home peacefully.</div><div class="p2-kw">provided</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"Provided my cat approves, I can work from home peacefully."</em></div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 8</div><div class="p2-ideas"><strong>Idea 1:</strong> We don't get coffee soon.<br><strong>Idea 2:</strong> This sprint planning may become violent.</div><div class="p2-kw">unless</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"Unless we get coffee soon, this sprint planning may become violent."</em></div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 9</div><div class="p2-ideas"><strong>Idea 1:</strong> You bring snacks.<br><strong>Idea 2:</strong> The developers may cooperate.</div><div class="p2-kw">as long as</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"As long as you bring snacks, the developers may cooperate."</em></div></div>
+
+    <div class="p2-card"><div class="p2-num">Exercise 10</div><div class="p2-ideas"><strong>Idea 1:</strong> The client confirms the final version today.<br><strong>Idea 2:</strong> We'll send everything to production tomorrow.</div><div class="p2-kw">provided that</div><textarea class="p2-textarea" placeholder="Write your sentence here…"></textarea><button class="p2-btn" onclick="showP2(this)">Check Answer</button><div class="p2-ans"><em>"Provided that the client confirms the final version today, we'll send everything to production tomorrow."</em></div></div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 9 — PRACTICE 3
+══════════════════════════════════ -->
+<section class="lesson-section" id="p3">
+  <div class="section-head">
+    <div class="section-badge">9</div>
+    <div class="section-titles">
+      <div class="section-super">Section Nine</div>
+      <div class="section-title">Practice Task 3 — Negotiation Logic Challenge</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="callout callout-go">
+    <div class="callout-icon">🧠</div>
+    <div class="callout-body"><strong>Instructions</strong>Finish each sentence naturally. Think about the conditional type — and make your answer logical, creative, and ideally relatable for IT professionals.</div>
+  </div>
+  <div class="p3-list">
+    <div class="p3-item"><div class="p3-n">1</div><div><div class="p3-stem">If my manager asks me to work Sunday, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">2</div><div><div class="p3-stem">Unless someone explains blockchain simply, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">3</div><div><div class="p3-stem">Provided that the salary is good enough, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">4</div><div><div class="p3-stem">Had we not invented meetings, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">5</div><div><div class="p3-stem">Supposing your client wants ten changes for free, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">6</div><div><div class="p3-stem">As long as nobody says "quick sync," …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">7</div><div><div class="p3-stem">If I were the CEO for one day, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">8</div><div><div class="p3-stem">Unless my Wi-Fi behaves today, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">9</div><div><div class="p3-stem">Had I checked the production server first, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">10</div><div><div class="p3-stem">Provided there is coffee and silence, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">11</div><div><div class="p3-stem">Supposing your boss sends "Can we talk?" at 6 PM, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+    <div class="p3-item"><div class="p3-n">12</div><div><div class="p3-stem">If my fridge could negotiate, …</div><textarea class="p3-area" placeholder="Complete the sentence…"></textarea></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 10 — SPEAKING TASK 1
+══════════════════════════════════ -->
+<section class="lesson-section" id="speaking1">
+  <div class="section-head">
+    <div class="section-badge">10</div>
+    <div class="section-titles">
+      <div class="section-super">Section Ten</div>
+      <div class="section-title">Speaking Task 1 — Fast Reaction Negotiation</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="speak-header">
+    <h4>⚡ Fast Reaction Challenge</h4>
+    <p>Student A gives a situation. Student B must respond <strong>immediately</strong> using conditionals and alternatives to "if." The goal is fluency under real pressure — just like actual negotiations.</p>
+    <div class="speak-tags">
+      <span class="speak-tag">1st Conditional</span>
+      <span class="speak-tag">2nd Conditional</span>
+      <span class="speak-tag">unless</span>
+      <span class="speak-tag">provided / as long as</span>
+      <span class="speak-tag">supposing</span>
+    </div>
+  </div>
+  <div class="sit-grid">
+    <div class="sit-card" onclick="pickSit(this,'Your PM asks for weekend work')"><div class="sit-emoji">📅</div><div class="sit-label">PM asks for weekend work</div></div>
+    <div class="sit-card" onclick="pickSit(this,'Your client wants a discount')"><div class="sit-emoji">💸</div><div class="sit-label">Client wants a discount</div></div>
+    <div class="sit-card" onclick="pickSit(this,'Your friend wants to borrow your car')"><div class="sit-emoji">🚗</div><div class="sit-label">Friend wants to borrow your car</div></div>
+    <div class="sit-card" onclick="pickSit(this,'Your landlord raises rent')"><div class="sit-emoji">🏠</div><div class="sit-label">Landlord raises rent</div></div>
+    <div class="sit-card" onclick="pickSit(this,'Your teammate wants you to fix their bug')"><div class="sit-emoji">🐛</div><div class="sit-label">Teammate wants you to fix their bug</div></div>
+    <div class="sit-card" onclick="pickSit(this,'Your gym wants to renew your expensive membership')"><div class="sit-emoji">🏋️</div><div class="sit-label">Gym wants to renew your membership</div></div>
+  </div>
+  <div id="sit-picked-box">
+    <div class="sit-picked-inner">
+      <div class="sit-picked-label">Selected Situation</div>
+      <div class="sit-picked-text" id="sit-picked-text"></div>
+      <div class="sit-picked-hint">Student B — respond using at least one conditional or alternative to "if." Keep it natural and spontaneous!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  SECTION 11 — ROLEPLAY
+══════════════════════════════════ -->
+<section class="lesson-section" id="roleplay">
+  <div class="section-head">
+    <div class="section-badge">11</div>
+    <div class="section-titles">
+      <div class="section-super">Section Eleven — Final Speaking Task</div>
+      <div class="section-title">Bargaining Roleplay</div>
+    </div>
+  </div>
+  <div class="section-rule"></div>
+  <div class="rp-hero">
+    <div class="rp-hero-label">Final Speaking Task</div>
+    <div class="rp-hero-title">🎭 Bargaining Roleplay</div>
+    <div class="rp-hero-sub">Choose a scenario · Step into your role · Negotiate using the target language</div>
+  </div>
+  <div class="rp-structures">
+    <div class="rp-struct-lbl">Required structures — minimum 6 per roleplay</div>
+    <div class="rp-struct-tags">
+      <span class="rp-tag rp-tag-cond">1st Conditional</span>
+      <span class="rp-tag rp-tag-cond">2nd Conditional</span>
+      <span class="rp-tag rp-tag-cond">3rd Conditional</span>
+      <span class="rp-tag rp-tag-alt">unless</span>
+      <span class="rp-tag rp-tag-alt">provided / providing</span>
+      <span class="rp-tag rp-tag-alt">as long as</span>
+      <span class="rp-tag rp-tag-alt">supposing</span>
+    </div>
+  </div>
+  <div class="rp-grid">
+
+    <div class="rp-card rp-c0" onclick="toggleRP(this)">
+      <div class="rp-card-top"><span class="rp-emoji">💼</span><div class="rp-card-name">Salary Negotiation</div><div class="rp-card-type">Career · Workplace</div></div>
+      <div class="rp-card-details"><div class="rp-card-details-inner">
+        <div class="rp-roles">
+          <div class="rp-role rp-role-a"><div class="rp-role-lbl">Role A</div><div class="rp-role-name">Employee</div><div class="rp-role-desc">You want a 20% raise. You have a competing offer from another company.</div></div>
+          <div class="rp-role rp-role-b"><div class="rp-role-lbl">Role B</div><div class="rp-role-name">Manager</div><div class="rp-role-desc">Budget is tight. You can offer 8% or extra benefits. You value this person.</div></div>
+        </div>
+        <div class="rp-goal"><strong>Goal:</strong> Reach a deal both sides can live with. Use conditionals to state your terms clearly.</div>
+      </div></div>
+    </div>
+
+    <div class="rp-card rp-c1" onclick="toggleRP(this)">
+      <div class="rp-card-top"><span class="rp-emoji">🔥</span><div class="rp-card-name">Deadline Disaster</div><div class="rp-card-type">Project · Client</div></div>
+      <div class="rp-card-details"><div class="rp-card-details-inner">
+        <div class="rp-roles">
+          <div class="rp-role rp-role-a"><div class="rp-role-lbl">Role A</div><div class="rp-role-name">Client</div><div class="rp-role-desc">You need the product delivered by Friday. This is non-negotiable. Or is it?</div></div>
+          <div class="rp-role rp-role-b"><div class="rp-role-lbl">Role B</div><div class="rp-role-name">Dev Lead</div><div class="rp-role-desc">You need 2 extra weeks. You can offer partial delivery or reduced scope.</div></div>
+        </div>
+        <div class="rp-goal"><strong>Goal:</strong> Find a compromise. Use <em>provided that / unless / supposing</em> to negotiate scope or timeline.</div>
+      </div></div>
+    </div>
+
+    <div class="rp-card rp-c2" onclick="toggleRP(this)">
+      <div class="rp-card-top"><span class="rp-emoji">🚀</span><div class="rp-card-name">Investor vs Founder</div><div class="rp-card-type">Startup · Finance</div></div>
+      <div class="rp-card-details"><div class="rp-card-details-inner">
+        <div class="rp-roles">
+          <div class="rp-role rp-role-a"><div class="rp-role-lbl">Role A</div><div class="rp-role-name">Founder</div><div class="rp-role-desc">You need $500K. You want to keep 80% equity. You have traction but no profit yet.</div></div>
+          <div class="rp-role rp-role-b"><div class="rp-role-lbl">Role B</div><div class="rp-role-name">Investor</div><div class="rp-role-desc">You want 25% equity for $500K. You'll only invest if there's a clear exit strategy.</div></div>
+        </div>
+        <div class="rp-goal"><strong>Goal:</strong> Structure a term sheet. Use <em>as long as / provided / if</em> to set terms.</div>
+      </div></div>
+    </div>
+
+    <div class="rp-card rp-c3" onclick="toggleRP(this)">
+      <div class="rp-card-top"><span class="rp-emoji">🏠</span><div class="rp-card-name">Apartment Negotiation</div><div class="rp-card-type">Real Life · Everyday</div></div>
+      <div class="rp-card-details"><div class="rp-card-details-inner">
+        <div class="rp-roles">
+          <div class="rp-role rp-role-a"><div class="rp-role-lbl">Role A</div><div class="rp-role-name">Tenant</div><div class="rp-role-desc">Your rent went up 15%. You want to stay but need a lower rate or longer contract.</div></div>
+          <div class="rp-role rp-role-b"><div class="rp-role-lbl">Role B</div><div class="rp-role-name">Landlord</div><div class="rp-role-desc">You need the increase but could offer a fixed 2-year price if the tenant commits.</div></div>
+        </div>
+        <div class="rp-goal"><strong>Goal:</strong> Agree on rent terms. Use <em>supposing / unless / as long as</em> naturally.</div>
+      </div></div>
+    </div>
+
+    <div class="rp-card rp-c4" onclick="toggleRP(this)">
+      <div class="rp-card-top"><span class="rp-emoji">🌴</span><div class="rp-card-name">Vacation Negotiation</div><div class="rp-card-type">Work-Life · HR</div></div>
+      <div class="rp-card-details"><div class="rp-card-details-inner">
+        <div class="rp-roles">
+          <div class="rp-role rp-role-a"><div class="rp-role-lbl">Role A</div><div class="rp-role-name">Employee</div><div class="rp-role-desc">You want 3 weeks off in August. You've already paid for the trip.</div></div>
+          <div class="rp-role rp-role-b"><div class="rp-role-lbl">Role B</div><div class="rp-role-name">HR / Manager</div><div class="rp-role-desc">August is crunch time. You can offer 2 weeks or split the period. Policy is firm.</div></div>
+        </div>
+        <div class="rp-goal"><strong>Goal:</strong> Find a creative solution. Consider <em>provided that / if / unless</em> to frame conditions.</div>
+      </div></div>
+    </div>
+
+    <div class="rp-card rp-c5" onclick="toggleRP(this)">
+      <div class="rp-card-top"><span class="rp-emoji">🍕</span><div class="rp-card-name">Office Snack Crisis</div><div class="rp-card-type">Urgent · Team Morale</div></div>
+      <div class="rp-card-details"><div class="rp-card-details-inner">
+        <div class="rp-roles">
+          <div class="rp-role rp-role-a"><div class="rp-role-lbl">Role A</div><div class="rp-role-name">Dev Team Rep</div><div class="rp-role-desc">No proper snacks for 3 weeks. Team morale is critical. Sprint velocity is suffering.</div></div>
+          <div class="rp-role rp-role-b"><div class="rp-role-lbl">Role B</div><div class="rp-role-name">Office Manager</div><div class="rp-role-desc">Budget was cut. You can offer fruit and one special item per week. Take it or leave it.</div></div>
+        </div>
+        <div class="rp-goal"><strong>Goal:</strong> Negotiate a snack agreement using all target structures. This is a matter of national importance.</div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  WRAP-UP
+══════════════════════════════════ -->
+<div class="wrapup">
+  <div class="wrapup-icon">🏆</div>
+  <h3>Lesson Complete!</h3>
+  <p>You've covered all conditionals and alternatives to "if" in real negotiation contexts. Now take these structures into your next real conversation at work.</p>
+  <div class="wrapup-btns">
+    <button class="wup-btn-p" onclick="goTo('gramToggle')">📖 Review Grammar</button>
+    <button class="wup-btn-s" onclick="goTo('warmup')">↑ Back to Top</button>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <strong>B2 English for IT Professionals</strong> · Negotiations &amp; Bargaining · Conditionals &amp; Alternatives to IF
+</footer>
+
+<script>
+/* ── PROGRESS + NAV ── */
+window.addEventListener('scroll', () => {
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('ribbon-fill').style.width = (dh > 0 ? (scrollY / dh) * 100 : 0) + '%';
+  highlightNav();
+});
+
+const SEC_IDS = ['warmup','prereading','reading','postreading','discovery','ccq','p1','p2','p3','speaking1','roleplay'];
+function highlightNav() {
+  const btns = document.querySelectorAll('.tnav-btn');
+  let cur = 0;
+  SEC_IDS.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && scrollY + 100 >= el.offsetTop) cur = i;
+  });
+  btns.forEach((b, i) => b.classList.toggle('active', i === cur));
+}
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.lesson-section').forEach(s => observer.observe(s));
+
+/* ── GRAMMAR REF ── */
+function toggleGram() {
+  const btn = document.getElementById('gramToggle');
+  const body = document.getElementById('gramBody');
+  btn.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+/* ── POST-READING REVEAL ── */
+function revealPR(btn) {
+  const ans = btn.nextElementSibling;
+  const isOpen = ans.classList.contains('open');
+  ans.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? '→ Show Answer' : '↑ Hide Answer';
+}
+
+/* ── DISCOVERY MATCH ── */
+function matchDisc(el, rule) {
+  el.classList.toggle('matched');
+  el.querySelector('.disc-item-result').textContent = el.classList.contains('matched') ? '✓ ' + rule : '';
+}
+function revealAllDisc() {
+  document.querySelectorAll('.disc-item').forEach(el => {
+    el.classList.add('matched');
+    const r = el.querySelector('.disc-item-result');
+    if (r && !r.textContent) r.textContent = '✓ ' + el.getAttribute('onclick').match(/'([^']+)'/)[1];
+  });
+}
+
+/* ── CCQ ── */
+function toggleCCQ(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function toggleAns(btn) {
+  const ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+}
+
+/* ── PRACTICE 1 KEY ── */
+function revealKey(btn) {
+  const key = btn.nextElementSibling;
+  key.classList.toggle('show');
+  btn.textContent = key.classList.contains('show') ? 'Hide Key' : 'Show Key';
+}
+
+/* ── PRACTICE 2 ANSWER ── */
+function showP2(btn) {
+  const ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? 'Hide Answer' : 'Check Answer';
+}
+
+/* ── SITUATION PICKER ── */
+function pickSit(card, text) {
+  document.querySelectorAll('.sit-card').forEach(c => c.classList.remove('picked'));
+  card.classList.add('picked');
+  document.getElementById('sit-picked-text').textContent = '🎯 ' + text;
+  const box = document.getElementById('sit-picked-box');
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ── ROLEPLAY SCENARIO ── */
+function toggleRP(card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.rp-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+</script>
+</body>
+</html>
